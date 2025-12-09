@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product List</title>
+  <style>
+    :root {
+      font-family: Arial, sans-serif;
+      color: #1f2933;
+      background: #f5f7fa;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+    }
+    h1 {
+      margin-top: 0;
+    }
+    #products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      padding: 0;
+      list-style: none;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #dfe3e8;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .name {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .price {
+      color: #0b6bcb;
+      font-weight: 600;
+    }
+    button {
+      align-self: flex-start;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #0b6bcb;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    button:hover {
+      background: #095aa8;
+    }
+    #cart {
+      margin-top: 24px;
+      background: #fff;
+      border: 1px solid #dfe3e8;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    #cart ul {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dynamic Product List</h1>
+  <ul id="products"></ul>
+
+  <section id="cart">
+    <h2>Cart</h2>
+    <p id="cart-empty">Your cart is empty.</p>
+    <ul id="cart-items"></ul>
+    <p id="cart-total"></p>
+  </section>
+
+  <script>
+    // Product data: extend or load dynamically as needed
+    const products = [
+      { name: "Wireless Mouse", price: 19.99 },
+      { name: "Mechanical Keyboard", price: 89.5 },
+      { name: "USB-C Hub", price: 29.0 },
+      { name: "Noise-Cancelling Headphones", price: 129.99 },
+      { name: "Webcam 1080p", price: 49.99 },
+      { name: "Portable SSD 1TB", price: 119.0 }
+    ];
+
+    const cart = [];
+
+    const productsList = document.getElementById("products");
+    const cartList = document.getElementById("cart-items");
+    const cartEmpty = document.getElementById("cart-empty");
+    const cartTotal = document.getElementById("cart-total");
+
+    function renderProducts() {
+      productsList.innerHTML = "";
+      products.forEach((product, index) => {
+        const li = document.createElement("li");
+        li.className = "card";
+        li.innerHTML = `
+          <div class="name">${product.name}</div>
+          <div class="price">$${product.price.toFixed(2)}</div>
+          <button data-index="${index}">Add to Cart</button>
+        `;
+        productsList.appendChild(li);
+      });
+    }
+
+    function renderCart() {
+      cartList.innerHTML = "";
+      if (cart.length === 0) {
+        cartEmpty.style.display = "block";
+        cartTotal.textContent = "";
+        return;
+      }
+      cartEmpty.style.display = "none";
+
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price;
+        const li = document.createElement("li");
+        li.textContent = `${item.name} - $${item.price.toFixed(2)}`;
+        cartList.appendChild(li);
+      });
+
+      cartTotal.textContent = `Total: $${total.toFixed(2)}`;
+    }
+
+    productsList.addEventListener("click", (e) => {
+      if (e.target.tagName === "BUTTON") {
+        const index = Number(e.target.dataset.index);
+        cart.push(products[index]);
+        renderCart();
+      }
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
+

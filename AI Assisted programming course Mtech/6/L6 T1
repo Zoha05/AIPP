@@ -1,0 +1,85 @@
+
+from typing import Final
+
+
+class Student:
+    """Represents a student with core academic attributes."""
+
+    def __init__(self, name: str, roll_number: str, department: str, year: int, cgpa: float) -> None:
+        self.name: str = name.strip()
+        self.roll_number: str = roll_number.strip()
+        self.department: str = department.strip()
+        self.year: int = year
+        self.cgpa: float = cgpa
+
+    def display_details(self) -> None:
+        """Print a user-friendly summary of the student's details."""
+        print("\n—— Student Details ——")
+        print(f"Name       : {self.name}")
+        print(f"Roll No.   : {self.roll_number}")
+        print(f"Department : {self.department}")
+        print(f"Year       : {self.year}")
+        print(f"CGPA       : {self.cgpa:.2f}")
+
+
+def _read_non_empty(prompt: str) -> str:
+    while True:
+        value = input(prompt).strip()
+        if value:
+            return value
+        print("Input cannot be empty. Please try again.")
+
+
+def _read_int(prompt: str, *, min_value: int | None = None, max_value: int | None = None) -> int:
+    while True:
+        raw = input(prompt).strip()
+        try:
+            value = int(raw)
+        except ValueError:
+            print("Please enter a valid integer.")
+            continue
+        if min_value is not None and value < min_value:
+            print(f"Value must be >= {min_value}.")
+            continue
+        if max_value is not None and value > max_value:
+            print(f"Value must be <= {max_value}.")
+            continue
+        return value
+
+
+def _read_float(prompt: str, *, min_value: float | None = None, max_value: float | None = None) -> float:
+    while True:
+        raw = input(prompt).strip()
+        try:
+            value = float(raw)
+        except ValueError:
+            print("Please enter a valid number.")
+            continue
+        if min_value is not None and value < min_value:
+            print(f"Value must be >= {min_value}.")
+            continue
+        if max_value is not None and value > max_value:
+            print(f"Value must be <= {max_value}.")
+            continue
+        return value
+
+
+def main() -> None:
+    APP_TITLE: Final[str] = "Student Class Demo"
+    print(APP_TITLE)
+    print("=" * len(APP_TITLE))
+
+    name = _read_non_empty("Enter student name: ")
+    roll_number = _read_non_empty("Enter roll number: ")
+    department = _read_non_empty("Enter department: ")
+    year = _read_int("Enter current year of study (1-5): ", min_value=1, max_value=5)
+    cgpa = _read_float("Enter CGPA (0.0-10.0): ", min_value=0.0, max_value=10.0)
+
+    student = Student(name=name, roll_number=roll_number, department=department, year=year, cgpa=cgpa)
+    student.display_details()
+
+
+if __name__ == "__main__":
+    main()
+
+
